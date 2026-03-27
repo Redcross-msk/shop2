@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicoin/fovicoin.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicoin/fovicoin.svg">
+    <title>Центр кино™ - Политика возврата и обмена</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Local IBM Plex Mono font faces */
+        @font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/IBM-Plex-Mono/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+
+        /* Force IBM Plex Mono everywhere */
+        html, body, input, button, select, textarea, a, span, div, p, h1, h2, h3, h4, h5, h6 {
+            font-family: 'IBM Plex Mono', monospace !important;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: #fff;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: transparent;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #000;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .section ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .warning-box ul {
+            color: #856404;
+        }
+
+        .contact-info {
+            background: #f8f8f8;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border-left: 4px solid #000;
+        }
+
+        .contact-info h3 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            margin-top: 40px;
+        }
+
+        .back-button:hover {
+            background: #333;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px;
+            }
+            
+            .header-right { gap: 14px; }
+            .header-icons { gap: 12px; }
+            .icon { width: 18px; height: 18px; }
+            .logo { font-size: 16px; }
+            .burger-menu { width: 18px; height: 14px; }
+            .dropdown-menu { padding: 80px 20px 20px 20px; }
+            
+            .content {
+                padding: 120px 15px 40px 15px;
+            }
+            
+            .policy-container {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .policy-container h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .policy-container h2 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .policy-container p {
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 15px;
+            }
+            
+            .policy-container ul {
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 15px;
+            }
+            
+            .policy-container li {
+                margin-bottom: 8px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .footer-links a {
+                padding: 10px 0;
+                font-size: 14px;
+            }
+            
+            .burger-menu {
+                width: 24px;
+                height: 20px;
+            }
+            
+            .burger-line {
+                height: 2px;
+            }
+            
+            .dropdown-menu {
+                padding: 80px 20px 30px 20px;
+            }
+            
+            .dropdown-menu a {
+                font-size: 18px;
+                padding: 15px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .content {
+                padding: 100px 10px 30px 10px;
+            }
+            
+            .policy-container {
+                padding: 15px;
+            }
+            
+            .policy-container h1 {
+                font-size: 20px;
+            }
+            
+            .policy-container h2 {
+                font-size: 18px;
+            }
+            
+            .policy-container p,
+            .policy-container ul {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Центр кино™</div>
+            <h1 class="page-title">Политика возврата и обмена</h1>
+            <p class="page-subtitle">Условия возврата и обмена товаров</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>1. Общие положения</h2>
+                <p>Настоящая политика возврата и обмена (далее – Политика) определяет порядок возврата и обмена товаров, приобретенных в интернет-магазине Центр кино, расположенном по адресу [URL], зарегистрированному [название компании].</p>
+                <p>Политика разработана в соответствии с требованиями Закона РФ "О защите прав потребителей" и другими нормативными актами.</p>
+            </div>
+
+            <div class="section">
+                <h2>2. Сроки и условия возврата</h2>
+                <p>Покупатель имеет право вернуть товар в течение 7 (семи) календарных дней с момента получения товара при соблюдении следующих условий:</p>
+                <ul>
+                    <li>Товар не был в употреблении</li>
+                    <li>Сохранены товарный вид и потребительские свойства</li>
+                    <li>Полная комплектация, включая упаковку</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>3. Товары, не подлежащие возврату</h2>
+                <div class="warning-box">
+                    <h3>К возврату не принимаются:</h3>
+                    <ul>
+                        <li>Товары, изготовленные на заказ</li>
+                        <li>Товары с истекшим сроком годности</li>
+                        <li>Товары, поврежденные при транспортировке</li>
+                        <li>Товары, утратившие товарный вид</li>
+                        <li>Товары, не соответствующие заказу</li>
+                        <li>Товары с дефектами, возникшими по вине покупателя</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>4. Процедура возврата</h2>
+                <p>Для оформления возврата необходимо:</p>
+                <ol>
+                    <li>Написать на marketing@center-kino.ru с указанием причины возврата</li>
+                    <li>Указать:</li>
+                    <ul>
+                        <li>Номер заказа</li>
+                        <li>Наименование товара</li>
+                        <li>Дата получения (если применимо)</li>
+                    </ul>
+                    <li>Ожидать ответа от службы поддержки в течение 24 часов</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>5. Сроки возврата денег</h2>
+                <p>Возврат денежных средств осуществляется в течение 30 календарных дней с момента получения возвращенного товара в том же виде, в котором была произведена оплата.</p>
+                <p>Возврат осуществляется на ту же карту, с которой была произведена оплата, либо другим способом по согласованию сторон.</p>
+            </div>
+
+            <div class="section">
+                <h2>6. Обмен товара</h2>
+                <p>Обмен товара производится в том же порядке, что и возврат, при наличии аналогичного товара на складе.</p>
+                <p>При отсутствии аналогичного товара покупатель имеет право на возврат денежных средств.</p>
+            </div>
+
+            <div class="section">
+                <h2>7. Дополнительная информация</h2>
+                <p>По всем вопросам возврата и обмена обращайтесь:</p>
+            </div>
+
+            <div class="contact-info">
+                <h3>Контактная информация</h3>
+                <p><strong>Email:</strong> marketing@center-kino.ru</p>
+                <p><strong>Телефон:</strong> 8-985-700-95-26</p>
+                <p><strong>Адрес:</strong> г. Москва, ул. Тверская 32 кв 1</p>
+                <p><strong>Время работы:</strong> Пн-Пт 9:00-18:00</p>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="javascript:history.back()" class="back-button">Вернуться на сайт</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Дата последнего обновления: 14.08.2025</p>
+        </div>
+    </div>
+</body>
+</html>

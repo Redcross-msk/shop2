@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicoin/fovicoin.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicoin/fovicoin.svg">
+    <title>Центр кино™ - Корзина</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-init.js"></script>
+    <script src="js/supabase-store.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Local IBM Plex Mono font faces */
+        @font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/IBM-Plex-Mono/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+
+        /* Force IBM Plex Mono everywhere */
+        html, body, input, button, select, textarea, a, span, div, p, h1, h2, h3, h4, h5, h6 {
+            font-family: 'IBM Plex Mono', monospace !important;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: #fff;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: #fff;
+        }
+
+        .nav-links {
+            position: relative;
+        }
+
+        .burger-menu {
+            width: 20px;
+            height: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .burger-menu:hover {
+            opacity: 0.7;
+        }
+
+        .burger-line {
+            width: 100%;
+            height: 1px;
+            background: #000;
+            transition: all 0.3s;
+        }
+
+        .dropdown-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            padding: 100px 40px 40px 40px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            pointer-events: none;
+        }
+        
+        .dropdown-menu.active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0) !important;
+            pointer-events: auto !important;
+        }
+        
+        .menu-close-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #000;
+            padding: 10px;
+            transition: opacity 0.2s;
+        }
+        
+        .menu-close-btn:hover {
+            opacity: 0.7;
+        }
+
+        .menu-logo {
+            width: 120px;
+            height: 120px;
+            margin: 40px 0 60px 0;
+            flex-shrink: 0;
+        }
+
+        .menu-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+
+
+        .dropdown-link {
+            display: block;
+            color: #000;
+            text-decoration: underline;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 20px 0;
+            transition: opacity 0.2s;
+            text-align: left;
+            margin: 10px 0;
+        }
+
+        .dropdown-link:hover {
+            opacity: 0.7;
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #000;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .icon:hover {
+            opacity: 0.7;
+        }
+
+        .icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Footer with Policies */
+        .footer {
+            background: #f8f9fa;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #000;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: opacity 0.2s;
+        }
+
+        .footer-link:hover {
+            opacity: 0.7;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px;
+            }
+            
+            .header-right { gap: 14px; }
+            .header-icons { gap: 12px; }
+            .icon { width: 18px; height: 18px; }
+            .logo { font-size: 16px; }
+            .burger-menu { width: 18px; height: 14px; }
+            .dropdown-menu { padding: 80px 20px 20px 20px; }
+            
+            .dropdown-link {
+                font-size: 16px;
+                padding: 15px 0;
+            }
+            
+            .menu-logo {
+                width: 100px;
+                height: 100px;
+                margin: 30px 0 40px 0;
+            }
+            
+            .content {
+                padding: 120px 15px 40px 15px;
+            }
+            
+            .cart-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .cart-items {
+                width: 100%;
+            }
+            
+            .cart-summary {
+                width: 100%;
+                position: static;
+                padding: 20px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .cart-item-image {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .cart-item-details {
+                width: 100%;
+            }
+            
+            .cart-item-title {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+            
+            .cart-item-price {
+                font-size: 18px;
+            }
+            
+            .quantity-controls {
+                flex-direction: row;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            
+            .quantity-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+            
+            .quantity-input {
+                width: 50px;
+                height: 30px;
+                font-size: 14px;
+            }
+            
+            .promo-section {
+                padding: 15px;
+            }
+            
+            .promo-input {
+                width: 100%;
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            .checkout-btn {
+                width: 100%;
+                padding: 15px;
+                font-size: 16px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .footer-links a {
+                padding: 10px 0;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .content {
+                padding: 100px 10px 30px 10px;
+            }
+            
+            .cart-item {
+                padding: 10px;
+            }
+            
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .cart-item-title {
+                font-size: 14px;
+            }
+            
+            .cart-item-price {
+                font-size: 16px;
+            }
+            
+            .quantity-controls {
+                gap: 8px;
+            }
+            
+            .quantity-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+            
+            .quantity-input {
+                width: 40px;
+                height: 28px;
+                font-size: 12px;
+            }
+            
+            .promo-section {
+                padding: 10px;
+            }
+            
+            .checkout-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 0;
+            padding: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Cart */
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+        }
+
+        .cart-items {
+            background: #fff;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 160px;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .item-number {
+            font-size: 40px;
+            font-weight: 100;
+            color: white;
+        }
+
+        .item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-info h3 {
+            font-size: 16px;
+            font-weight: 300;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .item-link {
+            color: #000;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .item-link:hover {
+            color: #666;
+            text-decoration: underline;
+        }
+
+        .item-category {
+            font-size: 12px;
+            color: #666;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .item-size {
+            font-size: 14px;
+            color: #000;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .item-color {
+            font-size: 14px;
+            color: #000;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .item-price {
+            font-size: 20px;
+            color: #000;
+            font-weight: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .discounted-price {
+            color: #f44336;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #f44336;
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            border-radius: 3px;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #e0e0e0;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .quantity-display {
+            font-size: 16px;
+            font-weight: 300;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .remove-btn:hover {
+            color: #000;
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            background: #f8f8f8;
+            padding: 40px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .summary-total {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 30px;
+        }
+
+        .checkout-btn:hover {
+            background: #333;
+        }
+
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Profile Error Styles */
+        .profile-error {
+            background: #ffebee;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-error p {
+            color: #d32f2f;
+            font-size: 14px;
+            font-weight: 400;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* Promo Code Styles */
+        .promo-block {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .promo-title {
+            font-size: 16px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .promo-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: stretch;
+        }
+
+        .promo-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 300;
+            text-transform: uppercase;
+            transition: border-color 0.2s;
+            min-width: 0;
+        }
+
+        .promo-input:focus {
+            outline: none;
+            border-color: #000;
+        }
+
+        .promo-btn {
+            padding: 12px 16px;
+            background: #000;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .promo-btn:hover {
+            background: #333;
+        }
+
+        .promo-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .promo-message {
+            font-size: 14px;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .promo-message.success {
+            color: #155724;
+        }
+
+        .promo-message.error {
+            color: #d32f2f;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-cart h2 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.2s;
+        }
+
+        .continue-shopping:hover {
+            background: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+                padding-top: 80px;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .item-controls {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .promo-input-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .promo-btn {
+                width: 100%;
+                padding: 12px 20px;
+            }
+            
+            .footer {
+                padding: 30px 0;
+                margin-top: 40px;
+            }
+            
+            .footer-content {
+                padding: 0 20px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-link {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-links">
+            <div class="burger-menu" id="burgerMenu">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </div>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <button class="menu-close-btn" onclick="closeMenu()">←</button>
+                <div class="menu-logo">
+                    <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 400 400">
+                        <defs>
+                            <style>
+                                .st0 {
+                                    fill: none;
+                                    stroke: #231f20;
+                                    stroke-miterlimit: 10;
+                                    stroke-width: 11px;
+                                }
+                            </style>
+                        </defs>
+                        <polygon class="st0" points="377.37 382.49 21.01 253.6 21.05 150.75 377.37 22.22 377.37 382.49"/>
+                        <polygon class="st0" points="219.63 382.49 20.86 277.13 20.89 126.59 219.63 21.79 219.63 382.49"/>
+                        <polygon class="st0" points="99.83 382.25 20.86 316.99 20.86 87.02 99.83 22.46 99.83 382.25"/>
+                    </svg>
+                </div>
+                <a href="index.html" class="dropdown-link">Главная</a>
+                <a href="about.html" class="dropdown-link">О нас</a>
+                <a href="catalog.html" class="dropdown-link">Каталог</a>
+                <a href="help.html" class="dropdown-link">Помощь</a>
+                <a href="favorites.html" class="dropdown-link">Избранное</a>
+                <a href="orders.html" class="dropdown-link">Мои заказы</a>
+            </div>
+        </div>
+                 <div class="logo">
+             <a href="index.html" style="color: inherit; text-decoration: none;">Центр кино™</a>
+         </div>
+        <div class="header-right">
+                            <div class="header-icons">
+                    <div class="icon" onclick="window.location.href='catalog.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M14 14L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="icon" onclick="window.location.href='favorites.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 17.5L8.5 16.1C4.5 12.3 2 9.7 2 6.5C2 3.9 4.1 1.8 6.7 1.8C7.8 1.8 8.9 2.2 9.7 3C10.5 2.2 11.6 1.8 12.7 1.8C15.3 1.8 17.4 3.9 17.4 6.5C17.4 9.7 14.9 12.3 10.9 16.1L10 17.5Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="icon" onclick="window.location.href='cart.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="3" y="4" width="14" height="12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <path d="M3 4L5 1H15L17 4" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="7" cy="17" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <circle cx="13" cy="17" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="icon" onclick="window.location.href='account.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="6" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <path d="M3 17C3 13.1 6.1 10 10 10C13.9 10 17 13.1 17 17" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Корзина</h1>
+            <p class="page-subtitle" id="cartCount">0 товаров</p>
+        </div>
+
+        <div class="cart-container">
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be generated here -->
+            </div>
+
+            <div class="cart-summary" id="cartSummary">
+                <!-- Error message for incomplete profile -->
+                <div class="profile-error" id="profileError" style="display: none;">
+                    <p>⚠️ Перед оформлением заказа - заполните данные о пользователе для доставки</p>
+                </div>
+                <h3 class="summary-title">Итого</h3>
+                <div class="summary-row">
+                    <span>Товары:</span>
+                    <span id="subtotal">0 ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка:</span>
+                    <span id="shipping">0 ₽</span>
+                </div>
+                <div class="summary-row" id="discountRow" style="display: none;">
+                    <span>Скидка:</span>
+                    <span id="discount">0 ₽</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Итого:</span>
+                    <span id="total">0 ₽</span>
+                </div>
+                
+                <!-- Promo Code Block -->
+                <div class="promo-block" id="promoBlock">
+                    <h4 class="promo-title">Промокод</h4>
+                    <div class="promo-input-group">
+                        <input type="text" class="promo-input" id="promoInput" placeholder="Введите промокод" maxlength="20">
+                        <button class="promo-btn" id="promoBtn">Применить</button>
+                    </div>
+                    <div class="promo-message" id="promoMessage"></div>
+                </div>
+                
+                <button class="checkout-btn" id="checkoutBtn" disabled>Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cart functionality
+        class Cart {
+            constructor() {
+                this.items = JSON.parse(localStorage.getItem('cart')) || [];
+                this.appliedPromo = null;
+                this.init();
+            }
+
+            async init() {
+                // Reset promo code on page load to prevent fraud
+                await this.resetPromo();
+                this.refreshPromosFromCloud().finally(async ()=>await this.renderCart());
+                this.setupEventListeners();
+            }
+
+            async addItem(product, size, color) {
+                const existingItem = this.items.find(item => 
+                    item.id === product.id && item.size === size
+                );
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.items.push({
+                        id: product.id,
+                        name: product.name,
+                        category: product.category,
+                        price: product.price,
+                        size: size,
+                        color: color || 'Черный',
+                        quantity: 1
+                    });
+                }
+
+                this.saveCart();
+                await this.renderCart();
+            }
+
+            async removeItem(productId, size) {
+                this.items = this.items.filter(item => 
+                    !(item.id === productId && item.size === size)
+                );
+                this.saveCart();
+                await this.renderCart();
+            }
+
+            async updateQuantity(productId, size, quantity) {
+                const item = this.items.find(item => 
+                    item.id === productId && item.size === size
+                );
+                
+                if (item) {
+                    if (quantity <= 0) {
+                        await this.removeItem(productId, size);
+                    } else {
+                        item.quantity = quantity;
+                        this.saveCart();
+                        await this.renderCart();
+                    }
+                }
+            }
+
+            getTotal() {
+                return this.items.reduce((total, item) => {
+                    const priceData = this.calculateItemPrice(item);
+                    return total + (priceData.finalPrice * item.quantity);
+                }, 0);
+            }
+
+            getCount() {
+                return this.items.reduce((count, item) => count + item.quantity, 0);
+            }
+
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.items));
+            }
+
+            // Получение данных товара из localStorage
+            getProductData(productId) {
+                // Сначала ищем в админ панели (ключи product_${id})
+                const productData = localStorage.getItem(`product_${productId}`);
+                if (productData) {
+                    try {
+                        const product = JSON.parse(productData);
+                        return product;
+                    } catch (error) {
+                        console.error('Ошибка при загрузке товара из админ панели:', error);
+                    }
+                }
+                
+                // Если не найден в админ панели, ищем в старых данных
+                const oldProducts = JSON.parse(localStorage.getItem('products') || '[]');
+                const product = oldProducts.find(p => p.id === parseInt(productId));
+                
+                if (product) {
+                    return product;
+                }
+                
+                // Возвращаем дефолтные данные, если товар не найден
+                return {
+                    id: parseInt(productId),
+                    name: 'Товар не найден',
+                    category: 'Неизвестно',
+                    price: 0,
+                    images: []
+                };
+            }
+
+            // Promo code methods
+            async applyPromoCode(code) {
+                // Тянем промокоды из облака (фолбэк — localStorage)
+                let promocodes = [];
+                try {
+                    promocodes = await (window.Store?.listPromocodes?.() || Promise.resolve([]));
+                    localStorage.setItem('promocodes', JSON.stringify(promocodes));
+                } catch(e){
+                    promocodes = JSON.parse(localStorage.getItem('promocodes') || '[]');
+                }
+                const promoCode = code.trim().toUpperCase();
+
+                // Ищем промокод в списке
+                const foundPromo = promocodes.find(promo => 
+                    promo.code === promoCode && 
+                    new Date(promo.startDate) <= new Date() && 
+                    new Date(promo.endDate) >= new Date()
+                );
+
+                if (foundPromo) {
+                    this.appliedPromo = {
+                        code: promoCode,
+                        type: foundPromo.type === 'percentage' ? 'percent' : 'fixed',
+                        discount: foundPromo.value
+                    };
+                    this.showPromoMessage('Промокод применен успешно!', 'success');
+                    this.hidePromoBlock();
+                    await this.renderCart();
+                    
+                    // Увеличиваем счетчик использований
+                    // Увеличиваем usageCount в облаке (best-effort)
+                    try {
+                        foundPromo.usageCount = (foundPromo.usageCount || 0) + 1;
+                        await (window.Store?.savePromocode?.(foundPromo));
+                        localStorage.setItem('promocodes', JSON.stringify(promocodes));
+                    } catch(_){ /* ignore */ }
+                    
+                    return true;
+                } else {
+                    this.showPromoMessage('Неверный промокод или срок действия истек', 'error');
+                    return false;
+                }
+            }
+
+            calculateDiscount(subtotal) {
+                if (!this.appliedPromo) return 0;
+                
+                if (this.appliedPromo.type === 'percent') {
+                    return Math.round(subtotal * (this.appliedPromo.discount / 100));
+                } else {
+                    // Для фиксированных скидок возвращаем полную сумму скидки
+                    return this.appliedPromo.discount;
+                }
+            }
+
+            showPromoMessage(message, type) {
+                const messageEl = document.getElementById('promoMessage');
+                messageEl.textContent = message;
+                messageEl.className = `promo-message ${type}`;
+                
+                if (type === 'success') {
+                    setTimeout(() => {
+                        messageEl.textContent = '';
+                        messageEl.className = 'promo-message';
+                    }, 3000);
+                }
+            }
+
+            hidePromoBlock() {
+                const promoBlock = document.getElementById('promoBlock');
+                promoBlock.style.display = 'none';
+            }
+
+            showPromoBlock() {
+                const promoBlock = document.getElementById('promoBlock');
+                promoBlock.style.display = 'block';
+            }
+
+            normalizeProfile(profile) {
+                const p = profile || {};
+                const address = (p.address || '').trim();
+                const addressParts = address ? address.split(' ').filter(Boolean) : [];
+                return {
+                    lastName: p.lastName || p.last_name || '',
+                    firstName: p.firstName || p.first_name || '',
+                    middleName: p.middleName || p.middle_name || '',
+                    phone: (p.phone || '').trim(),
+                    country: p.country || '',
+                    city: p.city || '',
+                    street: p.street || addressParts[0] || '',
+                    house: p.house || addressParts[1] || '',
+                    apartment: p.apartment || addressParts[2] || '',
+                    postalCode: p.postalCode || p.postal_code || '',
+                    email: p.email || '',
+                    messenger: p.messenger || ''
+                };
+            }
+
+            async resetPromo() {
+                this.appliedPromo = null;
+                this.showPromoBlock();
+                this.showPromoMessage('', '');
+                await this.renderCart();
+            }
+
+            async renderCart() {
+                const cartItems = document.getElementById('cartItems');
+                const cartCount = document.getElementById('cartCount');
+                const subtotal = document.getElementById('subtotal');
+                const shipping = document.getElementById('shipping');
+                const total = document.getElementById('total');
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                const profileError = document.getElementById('profileError');
+
+                // Check user profile completeness (messenger is optional)
+                const user = JSON.parse(localStorage.getItem('user'));
+                if (user) {
+                    // Try to get profile from cloud first, then fallback to localStorage
+                    let userProfile = null;
+                    
+                    // Try to get profile from Supabase
+                    try {
+                        const isUuid = (v)=> typeof v === 'string' && /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.test(v);
+                        if (window.Store?.getProfile && isUuid(user.id)) {
+                            const cloudProfile = await window.Store.getProfile(user.id);
+                            if (cloudProfile) {
+                                const normalized = this.normalizeProfile(cloudProfile);
+                                userProfile = normalized;
+                                // Update localStorage cache with normalized structure
+                                localStorage.setItem(`profile_${user.id}`, JSON.stringify(normalized));
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('Failed to get profile from cloud, using localStorage fallback:', e.message);
+                    }
+                    
+                    // Fallback to localStorage if cloud profile not available
+                    if (!userProfile) {
+                        const profileKey = `profile_${user.id}`;
+                        const storedProfile = JSON.parse(localStorage.getItem(profileKey) || 'null');
+                        const rawProfile = storedProfile || user.profile;
+                        userProfile = this.normalizeProfile(rawProfile);
+                    }
+                    
+                    // Check if all required fields are filled
+                    const hasRequiredFields = userProfile && 
+                        userProfile.lastName && 
+                        userProfile.firstName && 
+                        userProfile.phone && 
+                        userProfile.country && 
+                        userProfile.city && 
+                        userProfile.street && 
+                        userProfile.house;
+                    
+                    if (!hasRequiredFields) {
+                        profileError.style.display = 'block';
+                    } else {
+                        profileError.style.display = 'none';
+                    }
+                } else {
+                    profileError.style.display = 'none';
+                }
+
+                if (this.items.length === 0) {
+                    cartItems.innerHTML = `
+                        <div class="empty-cart">
+                            <h2>Корзина пуста</h2>
+                            <p>Добавьте товары в корзину, чтобы продолжить покупки</p>
+                            <a href="catalog.html" class="continue-shopping">Перейти к покупкам</a>
+                        </div>
+                    `;
+                    cartCount.textContent = '0 товаров';
+                    subtotal.textContent = '0 ₽';
+                    shipping.textContent = '0 ₽';
+                    
+                    // Показываем скидку даже для пустой корзины
+                    const discount = this.calculateDiscount(0);
+                    const discountRow = document.getElementById('discountRow');
+                    const discountEl = document.getElementById('discount');
+                    if (discount > 0) {
+                        discountRow.style.display = 'flex';
+                        discountEl.textContent = `-${discount.toLocaleString()} ₽ (${this.appliedPromo ? this.appliedPromo.code : 'N/A'})`;
+                    } else {
+                        discountRow.style.display = 'none';
+                    }
+                    
+                    const finalTotal = 0 - discount;
+                    total.textContent = `${finalTotal.toLocaleString()} ₽`;
+                    checkoutBtn.disabled = true;
+                    return;
+                }
+
+                cartItems.innerHTML = this.items.map(item => {
+                    // Получаем полные данные товара для отображения изображения
+                    const productData = this.getProductData(item.id);
+                    const productImage = productData.images && productData.images.length > 0 ? productData.images[0] : null;
+                    
+                    // Рассчитываем цену со скидкой
+                    const priceData = this.calculateItemPrice(item);
+                    
+                    return `
+                    <div class="cart-item" data-id="${item.id}" data-size="${item.size}">
+                        <div class="item-image">
+                            ${productImage ? 
+                                `<img src="${productImage}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;">` :
+                                `<div class="item-number">${item.id}</div>`
+                            }
+                            ${priceData.hasDiscount ? '<div class="discount-badge">СКИДКА</div>' : ''}
+                        </div>
+                        <div class="item-details">
+                            <div class="item-info">
+                                <h3><a href="product.html?id=${item.id}" class="item-link">${item.name}</a></h3>
+                                <p class="item-category">${this.getCategoryName(item.category)}</p>
+                                <p class="item-size">Размер: ${item.size}</p>
+                                <p class="item-color">Цвет: ${item.color}</p>
+                                <div class="item-price">
+                                    ${priceData.hasDiscount ? 
+                                        `<span class="original-price">${priceData.originalPrice.toLocaleString()} ₽</span>
+                                         <span class="discounted-price">${priceData.finalPrice.toLocaleString()} ₽</span>` :
+                                        `${priceData.finalPrice.toLocaleString()} ₽`
+                                    }
+                                </div>
+                            </div>
+                            <div class="item-controls">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="(async()=>await cart.updateQuantity(${item.id}, '${item.size}', ${item.quantity - 1}))()">−</button>
+                                    <span class="quantity-display">${item.quantity}</span>
+                                                                          <button class="quantity-btn" onclick="(async()=>await cart.updateQuantity(${item.id}, '${item.size}', ${item.quantity + 1}))()">+</button>
+                                </div>
+                                <button class="remove-btn" onclick="(async()=>await cart.removeItem(${item.id}, '${item.size}'))()">Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+
+                const totalAmount = this.getTotal();
+                const shippingCost = 550; // Фиксированная стоимость доставки
+                const discount = this.calculateDiscount(totalAmount);
+                const finalTotal = totalAmount + shippingCost - discount;
+
+                cartCount.textContent = `${this.getCount()} товаров`;
+                subtotal.textContent = `${totalAmount.toLocaleString()} ₽`;
+                shipping.textContent = `${shippingCost.toLocaleString()} ₽`;
+                
+                // Show/hide discount row
+                const discountRow = document.getElementById('discountRow');
+                const discountEl = document.getElementById('discount');
+                if (discount > 0) {
+                    discountRow.style.display = 'flex';
+                    discountEl.textContent = `-${discount.toLocaleString()} ₽ (${this.appliedPromo ? this.appliedPromo.code : 'N/A'})`;
+                } else {
+                    discountRow.style.display = 'none';
+                }
+                
+                total.textContent = `${finalTotal.toLocaleString()} ₽`;
+                checkoutBtn.disabled = finalTotal <= 0;
+            }
+
+            getCategoryName(category) {
+                const categories = {
+                    'jackets': 'Куртки',
+                    'shirts': 'Футболки',
+                    'pants': 'Брюки',
+                    'shoes': 'Обувь',
+                    'accessories': 'Аксессуары'
+                };
+                return categories[category] || category;
+            }
+
+            // Функция для получения скидки товара
+            getProductDiscount(productId) {
+                const discounts = JSON.parse(localStorage.getItem('discounts') || '[]');
+                const activeDiscount = discounts.find(discount => 
+                    discount.productId === productId.toString() && 
+                    new Date(discount.startDate) <= new Date() && 
+                    new Date(discount.endDate) >= new Date()
+                );
+                return activeDiscount;
+            }
+
+            // Функция для расчета цены товара со скидкой
+            calculateItemPrice(item) {
+                const discount = this.getProductDiscount(item.id);
+                let finalPrice = item.price;
+                let originalPrice = item.price;
+                
+                if (discount) {
+                    if (discount.type === 'percentage') {
+                        finalPrice = Math.round(originalPrice * (1 - discount.value / 100));
+                    } else {
+                        finalPrice = Math.max(0, originalPrice - discount.value);
+                    }
+                }
+                
+                return {
+                    originalPrice: originalPrice,
+                    finalPrice: finalPrice,
+                    hasDiscount: !!discount
+                };
+            }
+
+            async refreshPromosFromCloud(){
+                try {
+                    if (window.Store?.listPromocodes) {
+                        const promos = await Store.listPromocodes();
+                        localStorage.setItem('promocodes', JSON.stringify(promos));
+                    }
+                } catch(_){ }
+                try {
+                    if (window.Store?.listDiscounts) {
+                        const discounts = await Store.listDiscounts();
+                        localStorage.setItem('discounts', JSON.stringify(discounts));
+                    }
+                } catch(_){ }
+            }
+
+            setupEventListeners() {
+                document.getElementById('checkoutBtn').addEventListener('click', () => {
+                    this.checkout();
+                });
+
+                // Promo code functionality
+                const promoInput = document.getElementById('promoInput');
+                const promoBtn = document.getElementById('promoBtn');
+
+                // Auto-uppercase input
+                promoInput.addEventListener('input', (e) => {
+                    e.target.value = e.target.value.toUpperCase();
+                });
+
+                // Apply promo code on button click
+                promoBtn.addEventListener('click', () => {
+                    const code = promoInput.value.trim();
+                    if (code) {
+                        this.applyPromoCode(code);
+                        promoInput.value = '';
+                    }
+                });
+
+                // Apply promo code on Enter key
+                promoInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const code = promoInput.value.trim();
+                        if (code) {
+                            this.applyPromoCode(code);
+                            promoInput.value = '';
+                        }
+                    }
+                });
+
+                // Burger menu functionality
+                const burgerMenu = document.getElementById('burgerMenu');
+                const dropdownMenu = document.getElementById('dropdownMenu');
+
+                console.log('Setting up burger menu:', { burgerMenu, dropdownMenu });
+
+                if (burgerMenu && dropdownMenu) {
+                    // Remove any existing listeners
+                    burgerMenu.removeEventListener('click', burgerMenu.clickHandler);
+                    
+                    // Create new click handler
+                    burgerMenu.clickHandler = function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Burger menu clicked!');
+                        dropdownMenu.classList.toggle('active');
+                        console.log('Dropdown menu active:', dropdownMenu.classList.contains('active'));
+                    };
+                    
+                    burgerMenu.addEventListener('click', burgerMenu.clickHandler);
+
+                    // Close menu function
+                    window.closeMenu = function() {
+                        dropdownMenu.classList.remove('active');
+                        console.log('Menu closed');
+                    };
+
+                    // Close dropdown when clicking outside
+                    document.addEventListener('click', function(event) {
+                        if (!burgerMenu.contains(event.target) && !dropdownMenu.contains(event.target)) {
+                            dropdownMenu.classList.remove('active');
+                        }
+                    });
+                    
+                    console.log('Burger menu setup complete');
+                } else {
+                    console.error('Burger menu elements not found:', { burgerMenu, dropdownMenu });
+                }
+            }
+
+            showMessage(message, type = 'info') {
+                // Create message element if it doesn't exist
+                let messageElement = document.getElementById('message');
+                if (!messageElement) {
+                    messageElement = document.createElement('div');
+                    messageElement.id = 'message';
+                    messageElement.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        padding: 15px 20px;
+                        border-radius: 5px;
+                        color: white;
+                        font-weight: 500;
+                        z-index: 10000;
+                        opacity: 0;
+                        transform: translateX(100%);
+                        transition: all 0.3s ease;
+                        max-width: 300px;
+                        word-wrap: break-word;
+                    `;
+                    document.body.appendChild(messageElement);
+                }
+
+                // Set message content and style
+                messageElement.textContent = message;
+                messageElement.style.background = type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8';
+                
+                // Show message
+                setTimeout(() => {
+                    messageElement.style.opacity = '1';
+                    messageElement.style.transform = 'translateX(0)';
+                }, 100);
+
+                // Hide message after 3 seconds
+                setTimeout(() => {
+                    messageElement.style.opacity = '0';
+                    messageElement.style.transform = 'translateX(100%)';
+                }, 3000);
+            }
+
+            async checkout() {
+                if (this.items.length === 0) {
+                    this.showMessage('Корзина пуста', 'error');
+                    return;
+                }
+
+                // Check if user is logged in
+                const user = JSON.parse(localStorage.getItem('user'));
+                
+                if (!user) {
+                    window.location.href = 'account.html';
+                    this.showMessage('Для оформления заказа вам нужно войти в профиль', 'error');
+                    return;
+                }
+
+                // Check if user has filled profile information (messenger is optional)
+                // First try to get profile from user-specific storage
+                const profileKey = `profile_${user.id}`;
+                const storedProfile = JSON.parse(localStorage.getItem(profileKey) || 'null');
+                
+                // Use stored profile if available, otherwise use user.profile, then normalize
+                const rawProfile = storedProfile || user.profile || {};
+                const userProfile = this.normalizeProfile(rawProfile);
+                
+                // Check if all required fields are filled (only essential fields)
+                const hasRequiredFields = userProfile && 
+                    userProfile.lastName && userProfile.lastName.trim() !== '' &&
+                    userProfile.firstName && userProfile.firstName.trim() !== '' &&
+                    userProfile.phone && userProfile.phone.trim() !== '' &&
+                    userProfile.country && userProfile.country.trim() !== '' &&
+                    userProfile.city && userProfile.city.trim() !== '';
+                
+                if (!hasRequiredFields) {
+                    localStorage.setItem('returnToCartAfterProfile', 'true');
+                    window.location.href = 'account.html';
+                    this.showMessage('Пожалуйста заполните ФИО, телефон и адрес для доставки', 'error');
+                    return;
+                }
+                
+                // Update user.profile with the latest data
+                user.profile = userProfile;
+
+                // Show loading state
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                const originalText = checkoutBtn.textContent;
+                checkoutBtn.textContent = 'Обработка...';
+                checkoutBtn.disabled = true;
+
+                // Calculate order total
+                const totalAmount = this.getTotal();
+                const shippingCost = 550; // Фиксированная стоимость доставки
+                const discount = this.calculateDiscount(totalAmount);
+                const finalTotal = totalAmount + shippingCost - discount;
+
+                // Создаем платеж в YooKassa и редиректим на оплату (только если задан облачный API)
+                try {
+                    const orderNumber = 'ORD-' + Date.now();
+                    // YooKassa сама добавит payment_id к return_url; при file:// используем localhost:8000
+                    const publicBase = (window.PUBLIC_BASE_URL) ? window.PUBLIC_BASE_URL : (location.protocol === 'file:' ? 'http://localhost:8000' : location.origin);
+                    const returnUrl = `${publicBase}/cart.html?order=${encodeURIComponent(orderNumber)}`;
+                    const API_BASE = (function(){
+                        if (window.PAY_API_BASE) return window.PAY_API_BASE;
+                        return null; // облачный API не задан — работаем как раньше, без онлайн-оплаты
+                    })();
+
+                    if (API_BASE) {
+                        const resp = await fetch(`${API_BASE}/api/create-payment`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ amount: finalTotal, description: `Заказ ${orderNumber}`, returnUrl, orderNumber, customer: { email: user.email, phone: userProfile.phone } })
+                        });
+                        const data = await resp.json();
+                        if (resp.ok && data.confirmationUrl) {
+                            const url = data.confirmationUrl;
+                            // Кладём временные данные заказа в localStorage до возврата
+                            localStorage.setItem('pendingOrder', JSON.stringify({
+                                orderNumber,
+                                userEmail: user.email,
+                                userId: user.id,
+                                userProfile,
+                                date: new Date().toISOString(),
+                                items: [...this.items],
+                                subtotal: totalAmount,
+                                shipping: shippingCost,
+                                discount: discount,
+                                total: finalTotal,
+                                promoCode: this.appliedPromo ? this.appliedPromo.code : null
+                            }));
+                            location.href = url;
+                            return;
+                        } else {
+                            this.showMessage('Ошибка создания платежа', 'error');
+                        }
+                    } else {
+                        // Облачный платеж не настроен — создаём заказ как раньше, без редиректа на оплату
+                        const order = {
+                            id: Date.now(),
+                            orderNumber,
+                            userEmail: user.email,
+                            userId: user.id,
+                            userProfile,
+                            date: new Date().toISOString(),
+                            items: [...this.items],
+                            subtotal: totalAmount,
+                            shipping: shippingCost,
+                            discount: discount,
+                            total: finalTotal,
+                            status: 'В сборке',
+                            promoCode: this.appliedPromo ? this.appliedPromo.code : null,
+                            trackingNumber: null,
+                            trackingLink: null
+                        };
+                        try { await (window.Store?.createOrder?.(order)); } catch(_){ /* ignore */ }
+                        const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                        orders.push(order);
+                        localStorage.setItem('orders', JSON.stringify(orders));
+                        this.items = [];
+                        this.appliedPromo = null;
+                        this.saveCart();
+                        await this.renderCart();
+                        this.showOrderSuccessModal(order);
+                        return;
+                    }
+                } catch (e) {
+                    this.showMessage('Ошибка соединения с платежным сервером', 'error');
+                } finally {
+                    checkoutBtn.textContent = originalText;
+                    checkoutBtn.disabled = false;
+                }
+            }
+
+            showOrderSuccessModal(order) {
+                // Create modal HTML
+                const modalHTML = `
+                    <div class="order-success-modal" id="orderSuccessModal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>ВАШ ЗАКАЗ ОПЛАЧЕН</h2>
+                            </div>
+                            <div class="modal-body">
+                                <p>Номер заказа: <strong>${order.orderNumber}</strong></p>
+                                <p>Сумма: <strong>${order.total.toLocaleString()} ₽</strong></p>
+                            </div>
+                            <div class="modal-buttons">
+                                <button class="modal-btn primary" onclick="window.location.href='orders.html'">
+                                    Мои заказы
+                                </button>
+                                <button class="modal-btn secondary" onclick="window.location.href='catalog.html'">
+                                    Каталог
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Add modal to page
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+                // Add modal styles if not already present
+                if (!document.getElementById('orderSuccessModalStyles')) {
+                    const styles = document.createElement('style');
+                    styles.id = 'orderSuccessModalStyles';
+                    styles.textContent = `
+                        .order-success-modal {
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(0, 0, 0, 0.8);
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            z-index: 10000;
+                            animation: fadeIn 0.3s ease;
+                        }
+
+                        .order-success-modal .modal-content {
+                            background: white;
+                            padding: 40px;
+                            border-radius: 10px;
+                            text-align: center;
+                            max-width: 400px;
+                            width: 90%;
+                            animation: slideIn 0.3s ease;
+                        }
+
+                        .order-success-modal .modal-header h2 {
+                            color: #000000;
+                            margin-bottom: 20px;
+                            font-size: 24px;
+                        }
+
+                        .order-success-modal .modal-body {
+                            margin-bottom: 30px;
+                        }
+
+                        .order-success-modal .modal-body p {
+                            margin: 10px 0;
+                            font-size: 16px;
+                            color: #000000;
+                        }
+
+                        .order-success-modal .modal-buttons {
+                            display: flex;
+                            gap: 15px;
+                            justify-content: center;
+                        }
+
+                        .order-success-modal .modal-btn {
+                            padding: 12px 24px;
+                            border: none;
+                            border-radius: 5px;
+                            cursor: pointer;
+                            font-size: 16px;
+                            transition: all 0.3s;
+                        }
+
+                        .order-success-modal .modal-btn.primary {
+                            background: #000000;
+                            color: white;
+                        }
+
+                        .order-success-modal .modal-btn.primary:hover {
+                            background: #333333;
+                        }
+
+                        .order-success-modal .modal-btn.secondary {
+                            background: #ffffff;
+                            color: #000000;
+                            border: 1px solid #000000;
+                        }
+
+                        .order-success-modal .modal-btn.secondary:hover {
+                            background: #f8f9fa;
+                        }
+
+                        @keyframes fadeIn {
+                            from { opacity: 0; }
+                            to { opacity: 1; }
+                        }
+
+                        @keyframes slideIn {
+                            from { transform: translateY(-50px); opacity: 0; }
+                            to { transform: translateY(0); opacity: 1; }
+                        }
+                    `;
+                    document.head.appendChild(styles);
+                }
+
+                // Add click handler to close modal when clicking outside
+                const modal = document.getElementById('orderSuccessModal');
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+            }
+        }
+
+        // Initialize cart when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = new Cart();
+
+            // Make cart globally available for catalog page
+            window.cart = cart;
+            
+            // Initialize cart asynchronously
+            cart.init().catch(console.error);
+            
+            // Обработка возврата с YooKassa: показать модалку об успехе/неуспехе
+            (function handlePaymentReturn(){
+                const params = new URLSearchParams(location.search);
+                const paymentId = params.get('payment_id');
+                const orderNum = params.get('order');
+                if (paymentId) {
+                    const API_BASE = window.PAY_API_BASE || (location.hostname === 'localhost' ? 'http://localhost:3001' : `${location.origin}`);
+                    fetch(`${API_BASE}/api/payment-status/${encodeURIComponent(paymentId)}`)
+                      .then(r => r.json())
+                      .then(async data => {
+                        const pending = JSON.parse(localStorage.getItem('pendingOrder') || 'null');
+                        if (data.paid || data.status === 'succeeded') {
+                            // финализируем заказ: сохраняем в облаке и локально, чистим корзину
+                            const order = pending || { orderNumber: orderNum, total: 0, items: [] };
+                            try { await (window.Store?.createOrder?.(order)); } catch(_){}
+                            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                            orders.push(order);
+                            localStorage.setItem('orders', JSON.stringify(orders));
+                            localStorage.removeItem('pendingOrder');
+                            localStorage.removeItem('cart');
+                            window.cart.items = [];
+                            await window.cart.renderCart();
+                            window.cart.showOrderSuccessModal({ orderNumber: order.orderNumber, total: order.total });
+                        } else {
+                            // неуспех: показать модалку с кнопками
+                            const failHtml = `
+                              <div class="order-success-modal" id="payFailModal">
+                                <div class="modal-content">
+                                  <div class="modal-header"><h2>ОПЛАТА НЕ ПРОШЛА</h2></div>
+                                  <div class="modal-body"><p>Мы ждём вас снова за новыми покупками</p></div>
+                                  <div class="modal-buttons">
+                                    <button class="modal-btn secondary" onclick="window.location.href='index.html'">Главная страница</button>
+                                    <button class="modal-btn primary" onclick="window.location.href='catalog.html'">Каталог</button>
+                                  </div>
+                                </div>
+                              </div>`;
+                            document.body.insertAdjacentHTML('beforeend', failHtml);
+                        }
+                      })
+                      .catch(() => {
+                        const failHtml = `
+                          <div class="order-success-modal" id="payFailModal">
+                            <div class="modal-content">
+                              <div class="modal-header"><h2>ОПЛАТА НЕ ПРОШЛА</h2></div>
+                              <div class="modal-body"><p>Мы ждём вас снова за новыми покупками</p></div>
+                              <div class="modal-buttons">
+                                <button class="modal-btn secondary" onclick="window.location.href='index.html'">Главная страница</button>
+                                <button class="modal-btn primary" onclick="window.location.href='catalog.html'">Каталог</button>
+                              </div>
+                            </div>
+                          </div>`;
+                        document.body.insertAdjacentHTML('beforeend', failHtml);
+                      });
+                }
+            })();
+
+            // Test burger menu functionality
+            setTimeout(() => {
+                const burgerMenu = document.getElementById('burgerMenu');
+                const dropdownMenu = document.getElementById('dropdownMenu');
+                console.log('DOM loaded - Burger menu test:', { 
+                    burgerMenu: !!burgerMenu, 
+                    dropdownMenu: !!dropdownMenu,
+                    burgerMenuClickable: burgerMenu ? burgerMenu.onclick : null
+                });
+            }, 1000);
+        });
+    </script>
+    <script src="statistics.js"></script>
+    
+    <script>
+        // ФУНКЦИЯ ОТПРАВКИ УВЕДОМЛЕНИЙ В TELEGRAM ДЛЯ ЗАКАЗОВ
+        function sendTelegramOrderNotification(order) {
+            const botToken = '8346058484:AAHE3sDqceVAD3vHfc6uRbEGyhShDGLWi7s';
+            const chatId = '-1002882073917';
+            
+            const message = `🆕 НОВЫЙ ЗАКАЗ #${order.orderNumber}
+
+📋 Детали заказа:
+• Товар: ${order.items[0].name}
+• Размер: ${order.items[0].size}
+• Количество: ${order.items[0].quantity}
+• Цена: ${order.items[0].price.toLocaleString()} ₽
+
+👤 Информация о покупателе:
+• Имя: ${order.userProfile.firstName}
+• Фамилия: ${order.userProfile.lastName}
+• Email: ${order.userEmail}
+• Телефон: ${order.userProfile.phone}
+• Адрес: ${order.userProfile.country}, ${order.userProfile.city}, ${order.userProfile.street}, ${order.userProfile.house}
+
+💰 Итого: ${order.total.toLocaleString()} ₽
+📅 Дата: ${new Date(order.date).toLocaleString('ru-RU')}
+
+🔗 Ссылка на админ панель: ${window.location.origin}/admin.html`;
+
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('✅ Уведомление о заказе отправлено в Telegram:', data);
+            })
+            .catch(error => {
+                console.error('❌ Ошибка отправки уведомления в Telegram:', error);
+            });
+        }
+    </script>
+    
+    <!-- Footer with Policies -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html" class="footer-link">Политика конфиденциальности</a>
+                <a href="terms-of-sale.html" class="footer-link">Условия продажи</a>
+                <a href="return-policy.html" class="footer-link">Политика возврата</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html> 

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicoin/fovicoin.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicoin/fovicoin.svg">
+    <title>Центр кино™ - Политика конфиденциальности</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Local IBM Plex Mono font faces */
+        @font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/IBM-Plex-Mono/IBMPlexMono-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+
+        /* Force IBM Plex Mono everywhere */
+        html, body, input, button, select, textarea, a, span, div, p, h1, h2, h3, h4, h5, h6 {
+            font-family: 'IBM Plex Mono', monospace !important;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: #fff;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #000;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .section ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .contact-info {
+            background: #f8f8f8;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border-left: 4px solid #000;
+        }
+
+        .contact-info h3 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            margin-top: 40px;
+        }
+
+        .back-button:hover {
+            background: #333;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: transparent;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px;
+            }
+            
+            .header-right { gap: 14px; }
+            .header-icons { gap: 12px; }
+            .icon { width: 18px; height: 18px; }
+            .logo { font-size: 16px; }
+            .burger-menu { width: 18px; height: 14px; }
+            .dropdown-menu { padding: 80px 20px 20px 20px; }
+            
+            .content {
+                padding: 120px 15px 40px 15px;
+            }
+            
+            .policy-container {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .policy-container h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .policy-container h2 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .policy-container p {
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 15px;
+            }
+            
+            .policy-container ul {
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 15px;
+            }
+            
+            .policy-container li {
+                margin-bottom: 8px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .footer-links a {
+                padding: 10px 0;
+                font-size: 14px;
+            }
+            
+            .burger-menu {
+                width: 24px;
+                height: 20px;
+            }
+            
+            .burger-line {
+                height: 2px;
+            }
+            
+            .dropdown-menu {
+                padding: 80px 20px 30px 20px;
+            }
+            
+            .dropdown-menu a {
+                font-size: 18px;
+                padding: 15px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .content {
+                padding: 100px 10px 30px 10px;
+            }
+            
+            .policy-container {
+                padding: 15px;
+            }
+            
+            .policy-container h1 {
+                font-size: 20px;
+            }
+            
+            .policy-container h2 {
+                font-size: 18px;
+            }
+            
+            .policy-container p,
+            .policy-container ul {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Центр кино™</div>
+            <h1 class="page-title">Политика конфиденциальности</h1>
+            <p class="page-subtitle">Политика обработки персональных данных</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>1. Общие положения</h2>
+                <p>Настоящая политика обработки персональных данных (далее – Политика) определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, принимаемые Центром кино (далее – Оператор, мы, наша компания) в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+                <p>Оператор ставит своей важнейшей целью и условием осуществления своей деятельности соблюдение прав и свобод человека и гражданина при обработке его персональных данных, в том числе защиты прав на неприкосновенность частной жизни, личную и семейную тайну.</p>
+            </div>
+
+            <div class="section">
+                <h2>2. Категории обрабатываемых данных</h2>
+                <p>Оператор может обрабатывать следующие персональные данные:</p>
+                <ul>
+                    <li>Фамилия, имя, отчество</li>
+                    <li>Контактные данные (email, телефон)</li>
+                    <li>Адрес доставки для заказов</li>
+                    <li>IP-адрес, cookies, данные браузера</li>
+                    <li>История заказов, предпочтения и отзывы</li>
+                </ul>
+                <p>Мы не обрабатываем специальные категории персональных данных (например, биометрические данные).</p>
+            </div>
+
+            <div class="section">
+                <h2>3. Цели обработки персональных данных</h2>
+                <p>Оператор обрабатывает персональные данные в следующих целях:</p>
+                <ul>
+                    <li>Обработка и выполнение заказов</li>
+                    <li>Предоставление клиентской поддержки</li>
+                    <li>Отправка уведомлений о статусе заказов</li>
+                    <li>Улучшение качества обслуживания клиентов</li>
+                    <li>Проведение маркетинговых исследований (с согласия)</li>
+                    <li>Соблюдение требований законодательства РФ</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>4. Способы обработки</h2>
+                <p>Оператор применяет следующие способы обработки:</p>
+                <ul>
+                    <li>Автоматизированная обработка с использованием средств вычислительной техники</li>
+                    <li>Неавтоматизированная обработка персональных данных</li>
+                    <li>Смешанная обработка персональных данных</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>5. Меры по защите персональных данных</h2>
+                <p>Оператор принимает необходимые и достаточные организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, предоставления, распространения персональных данных, а также от иных неправомерных действий в отношении персональных данных.</p>
+                <p>К таким мерам относятся:</p>
+                <ul>
+                    <li>SSL-шифрование данных</li>
+                    <li>Регулярное обновление систем</li>
+                    <li>Ограничение доступа к персональным данным</li>
+                    <li>Контроль доступа к информации</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>6. Сроки хранения персональных данных</h2>
+                <p>Мы храним персональные данные в течение времени, необходимого для достижения целей обработки, но не дольше:</p>
+                <ul>
+                    <li>Данные заказов – 5 лет</li>
+                    <li>Контактные данные – до отзыва согласия</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>7. Права субъектов</h2>
+                <p>Субъект персональных данных имеет право на получение информации, касающейся обработки его персональных данных, если такое право не ограничено в соответствии с федеральными законами.</p>
+            </div>
+
+            <div class="section">
+                <h2>8. Обратная связь</h2>
+                <p>По всем вопросам, связанным с обработкой персональных данных, вы можете обратиться к нам.</p>
+            </div>
+
+            <div class="contact-info">
+                <h3>Контактная информация</h3>
+                <p>По всем вопросам обработки персональных данных обращайтесь:</p>
+                <p><strong>Email:</strong> marketing@center-kino.ru</p>
+                <p><strong>Адрес:</strong> г. Москва, ул. Тверская 32 кв 1</p>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="javascript:history.back()" class="back-button">Вернуться на сайт</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Дата последнего обновления: 14.08.2025</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "name": "stone-island-clone",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p $PORT",
+    "server": "node server.js",
+    "prepare:env": "node -e \"const fs=require('fs');if(!fs.existsSync('public'))fs.mkdirSync('public');const e=process.env;const c='window.__APP_ENV__='+JSON.stringify({SUPABASE_URL:e.NEXT_PUBLIC_SUPABASE_URL||'',SUPABASE_ANON:e.NEXT_PUBLIC_SUPABASE_ANON||''})+';';fs.writeFileSync('public/runtime-env.js', c);console.log('runtime-env.js generated');\"",
+    "dev:all": "npm run prepare:env && concurrently -k -n APP,API -c blue,magenta \"npm run dev\" \"npm run server\""
+  },
+  "dependencies": {
+    "next": "14.0.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "@supabase/supabase-js": "^2.45.4",
+    "dotenv": "^16.4.5",
+    "axios": "^1.7.2",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5",
+    "tailwindcss": "^3.3.0",
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8",
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.294.0",
+    "clsx": "^2.0.0",
+    "class-variance-authority": "^0.7.0",
+    "tailwind-merge": "^2.0.0",
+    "zustand": "^4.4.7",
+    "react-hook-form": "^7.48.2",
+    "@hookform/resolvers": "^3.3.2",
+    "zod": "^3.22.4",
+    "next-auth": "^4.24.5",
+    "prisma": "^5.7.1",
+    "@prisma/client": "^5.7.1",
+    "bcryptjs": "^2.4.3",
+    "@types/bcryptjs": "^2.4.6",
+    "stripe": "^14.9.0",
+    "@stripe/stripe-js": "^2.2.0"
+  },
+  "devDependencies": {
+    "eslint": "^8",
+    "eslint-config-next": "14.0.4",
+    "concurrently": "^9.0.0"
+  }
+} 
